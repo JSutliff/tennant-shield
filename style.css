@@ -1,0 +1,57 @@
+/* Custom component styles */
+.step {
+    display: none;
+}
+
+.step.active {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.form-input {
+    width: 100%;
+    padding: 1rem;
+    background: #0f172a; /* slate-900 */
+    border: 1px solid #334155; /* slate-700 */
+    border-radius: 0.75rem;
+    outline: none;
+    color: white;
+}
+
+.form-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.radio-card {
+    display: block;
+    padding: 1rem;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.radio-card:hover {
+    border-color: #475569;
+}
+
+.radio-card:has(:checked) {
+    border-color: #3b82f6;
+    background: #1e293b;
+}
+
+.radio-card input[type="radio"] {
+    margin-right: 0.75rem;
+    accent-color: #3b82f6;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+    animation: fadeIn 0.5s forwards;
+}

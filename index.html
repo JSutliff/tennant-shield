@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tenant Shield | CA Security Deposit Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans"
+  >
+    <header
+      class="p-6 border-b border-slate-800 bg-slate-900 sticky top-0 z-10"
+    >
+      <div class="max-w-2xl mx-auto flex justify-between items-center">
+        <h1
+          class="text-2xl font-bold tracking-tight text-blue-400 underline decoration-blue-800"
+        >
+          TENANT<span class="text-white">SHIELD</span>
+        </h1>
+        <span
+          class="text-xs font-mono bg-slate-800 px-2 py-1 rounded text-slate-400"
+          >v1.1 CA-2026</span
+        >
+      </div>
+    </header>
+
+    <main class="flex-grow p-6">
+      <div class="max-w-2xl mx-auto">
+        <div
+          id="disclaimer"
+          class="mb-8 p-4 bg-amber-900/10 border border-amber-700/30 rounded-lg text-xs text-amber-200/70"
+        >
+          <strong>LEGAL NOTICE:</strong> Tenant Shield provides information on
+          CA Civil Code § 1950.5. It does not constitute legal advice or an
+          attorney-client relationship.
+        </div>
+
+        <div class="w-full bg-slate-800 h-1.5 rounded-full mb-8">
+          <div
+            id="progress"
+            class="bg-blue-500 h-1.5 rounded-full transition-all duration-500"
+            style="width: 16%"
+          ></div>
+        </div>
+
+        <div
+          id="app-viewport"
+          class="bg-slate-800 border border-slate-700 rounded-2xl p-8 shadow-2xl"
+        >
+          <form id="quizForm">
+            <section class="step active" data-step="1">
+              <h2 class="text-xl font-bold mb-2">Move-Out Date</h2>
+              <p class="text-slate-400 mb-6">
+                When did you return the keys to the landlord?
+              </p>
+              <input
+                type="date"
+                name="moveOutDate"
+                required
+                class="form-input"
+              />
+            </section>
+
+            <section class="step" data-step="2">
+              <h2 class="text-xl font-bold mb-2">Initial Inspection Offer</h2>
+              <p class="text-slate-400 mb-6">
+                Did the landlord notify you in writing of your right to a
+                "pre-move-out" inspection?
+              </p>
+              <div class="grid gap-3">
+                <label class="radio-card"
+                  ><input type="radio" name="offeredInspection" value="yes" />
+                  Yes, I was notified</label
+                >
+                <label class="radio-card"
+                  ><input type="radio" name="offeredInspection" value="no" />
+                  No, they never mentioned it</label
+                >
+              </div>
+            </section>
+
+            <section class="step" data-step="3">
+              <h2 class="text-xl font-bold mb-2">The Repair List</h2>
+              <p class="text-slate-400 mb-6">
+                After the inspection, did they give you a list of specific
+                repairs/cleaning to avoid deductions?
+              </p>
+              <div class="grid gap-3">
+                <label class="radio-card"
+                  ><input type="radio" name="receivedPreList" value="yes" />
+                  Yes, I got the list</label
+                >
+                <label class="radio-card"
+                  ><input type="radio" name="receivedPreList" value="no" /> No
+                  list was provided</label
+                >
+                <label class="radio-card"
+                  ><input type="radio" name="receivedPreList" value="n/a" /> I
+                  declined the inspection</label
+                >
+              </div>
+            </section>
+
+            <section class="step" data-step="4">
+              <h2 class="text-xl font-bold mb-2">Opportunity to Repair</h2>
+              <p class="text-slate-400 mb-6">
+                Did you have enough time between receiving that list and moving
+                out to actually fix the issues?
+              </p>
+              <div class="grid gap-3">
+                <label class="radio-card"
+                  ><input type="radio" name="timeToRemedy" value="yes" /> Yes, I
+                  had time</label
+                >
+                <label class="radio-card"
+                  ><input type="radio" name="timeToRemedy" value="no" /> No, it
+                  was too close to move-out</label
+                >
+              </div>
+            </section>
+
+            <section class="step" data-step="5">
+              <h2 class="text-xl font-bold mb-2">Itemized Statement</h2>
+              <p class="text-slate-400 mb-6">
+                Did you receive a written list of deductions?
+              </p>
+              <div class="grid gap-3">
+                <label class="radio-card"
+                  ><input type="radio" name="receivedAccounting" value="yes" />
+                  Yes, I have it</label
+                >
+                <label class="radio-card"
+                  ><input type="radio" name="receivedAccounting" value="no" />
+                  No, nothing received</label
+                >
+              </div>
+            </section>
+
+            <section class="step" data-step="6">
+              <h2 class="text-xl font-bold mb-2">Photographic Evidence</h2>
+              <p class="text-slate-400 mb-6">
+                Under AB 2801, did they provide photos of the claimed damage?
+              </p>
+              <div class="grid gap-3">
+                <label class="radio-card"
+                  ><input type="radio" name="hasPhotos" value="yes" /> Yes,
+                  photos provided</label
+                >
+                <label class="radio-card"
+                  ><input type="radio" name="hasPhotos" value="no" /> No photos
+                  provided</label
+                >
+              </div>
+            </section>
+
+            <section class="step" data-step="7">
+              <h2 class="text-xl font-bold mb-2">High-Value Deductions</h2>
+              <p class="text-slate-400 mb-6">
+                Did any single repair cost more than $125?
+              </p>
+              <div class="grid gap-3">
+                <label class="radio-card"
+                  ><input type="radio" name="over125" value="yes" /> Yes, and I
+                  need receipts</label
+                >
+                <label class="radio-card"
+                  ><input type="radio" name="over125" value="no" /> No/Receipts
+                  provided</label
+                >
+              </div>
+            </section>
+
+            <section class="step" data-step="8">
+              <h2 class="text-xl font-bold mb-2">Final Details</h2>
+              <p class="text-slate-400 mb-6">
+                What was your monthly rent? (Checks AB 12 limits)
+              </p>
+              <div
+                class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-4 py-3"
+              >
+                <span class="text-slate-500 mr-2">$</span>
+                <input
+                  type="number"
+                  name="rentAmount"
+                  placeholder="0.00"
+                  class="bg-transparent outline-none w-full text-white"
+                />
+              </div>
+            </section>
+
+            <div class="mt-10 flex justify-between items-center">
+              <button
+                type="button"
+                id="prevBtn"
+                class="text-slate-400 hover:text-white font-medium invisible"
+              >
+                Back
+              </button>
+              <button
+                type="button"
+                id="nextBtn"
+                class="bg-blue-600 hover:bg-blue-500 text-white px-10 py-3 rounded-xl font-bold transition-all shadow-lg shadow-blue-900/20"
+              >
+                Next
+              </button>
+            </div>
+          </form>
+
+          <div id="resultsView" class="hidden animate-in"></div>
+        </div>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
